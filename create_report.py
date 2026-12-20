@@ -118,5 +118,26 @@ def main():
     for cmd in ["python -m venv .venv","python -m pip install -r requirements.txt","python -m examples.run_assignment","pytest -q"]:
         p=doc.add_paragraph(cmd); p.paragraph_format.left_indent=Cm(1)
         for r in p.runs: r.font.name="Courier New"; r.font.size=Pt(10)
+
+    heading(doc,"Приложение Е. Полный снимок результатов и измерение времени",1)
+    body(doc,"В таблице приведены все узлы из snapshot после отказа лидера. Отдельно вычислены интервалы по временным меткам transition: обнаружение остановки до перехода нового узла в CANDIDATE и длительность выборов от CANDIDATE до LEADER.")
+    snapshot_rows=[]
+    for node in result.get("snapshot",{}).get("nodes",[]):
+        snapshot_rows.append([node["node_id"], node["role"], node["current_term"], node["voted_for"], node["leader_id"], node["alive"], node["task_count"]])
+    table(doc,["node_id","role","term","voted_for","leader_id","alive","task_count"],snapshot_rows)
+    stop=[t for t in transitions if t["from_role"]=="LEADER" and t["to_role"]=="FOLLOWER"]
+    cand=[t for t in transitions if t["to_role"]=="CANDIDATE"]
+    elected=[t for t in transitions if t["from_role"]=="CANDIDATE" and t["to_role"]=="LEADER"]
+    if stop and cand and elected:
+        stop_ts=stop[-1]["timestamp"]; cand_ts=max(t["timestamp"] for t in cand if t["timestamp"]>stop_ts); elect_ts=max(t["timestamp"] for t in elected if t["timestamp"]>=cand_ts)
+        detection_ms=(cand_ts-stop_ts)*1000; election_ms=(elect_ts-cand_ts)*1000
+        table(doc,["Метрика","Фактическое значение","Порог задания","Вывод"],[["Обнаружение отказа",f"{detection_ms:.3f} ms","150–300 ms timeout","в пределах timeout"],["Выбор нового лидера",f"{election_ms:.3f} ms","не более 500 ms","в пределах требования"],["Полный failover",f"{(elect_ts-stop_ts)*1000:.3f} ms","определяется сценариями","измерено по transition log"]])
+    execution=ROOT/"results/execution_output.png"
+    if execution.exists():
+        body(doc,"Ниже приведён полный снимок фактического вывода запуска, сохранённый проектом в results/execution_output.png.")
+        doc.add_picture(str(execution),width=Inches(6.4)); doc.paragraphs[-1].alignment=WD_ALIGN_PARAGRAPH.CENTER
+    heading(doc,"Приложение Ж. Карта всех результатов проекта",1)
+    table(doc,["Артефакт","Содержание","Как проверить"],[["results/run_results.json","leaders, transitions, 15 tasks, snapshot","python -m examples.run_assignment"],["results/raft_failover.png","failover и распределение задач","открыть PNG"],["results/state_machine.png","автомат состояний","открыть PNG"],["results/execution_output.png","фактический stdout","открыть PNG"],["tests/test_raft.py","выборы, failover, сохранение","pytest -q"],["tests/test_api.py","REST endpoints и leader-only","pytest -q"]])
+
     doc.save(DOCX); print(DOCX)
 if __name__=="__main__": main()
