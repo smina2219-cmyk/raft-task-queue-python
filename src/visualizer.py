@@ -12,17 +12,18 @@ RESULTS = ROOT / "results"
 def create_failover_diagram(output: Path | None = None) -> Path:
     output = output or RESULTS / "raft_failover.png"
     data = json.loads((RESULTS / "run_results.json").read_text(encoding="utf-8"))
-    transitions = data["transitions"]
+    transitions = sorted(data["transitions"], key=lambda item: item["timestamp"])
     fig, axes = plt.subplots(2, 1, figsize=(12, 7), gridspec_kw={"height_ratios": [2, 1]})
     colors = {"FOLLOWER": "#3498db", "CANDIDATE": "#f39c12", "LEADER": "#27ae60"}
-    for transition in transitions:
-        x = transition["timestamp"] - transitions[0]["timestamp"] if transitions else 0
+    for index, transition in enumerate(transitions):
+        x = index
         y = transition["node_id"]
         axes[0].scatter(x, y, s=100, color=colors[transition["to_role"]], edgecolor="white", zorder=3)
-        axes[0].text(x, y + 0.12, transition["to_role"], fontsize=7, ha="center")
+        axes[0].text(x, y + (0.13 if index % 2 == 0 else -0.18), transition["to_role"], fontsize=7, ha="center")
     for node_id in sorted({t["node_id"] for t in transitions}):
         axes[0].axhline(node_id, color="#dfe6e9", linewidth=0.8)
     axes[0].set_title("Raft role transitions during leader failure and re-election")
+    axes[0].set_xlabel("Transition order")
     axes[0].set_ylabel("Node ID")
     axes[0].set_yticks(sorted({t["node_id"] for t in transitions}))
     axes[0].grid(axis="x", alpha=0.2)
