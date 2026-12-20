@@ -1,0 +1,476 @@
+{
+  "initial_leader": 2,
+  "new_leader": 1,
+  "initial_tasks": [
+    {
+      "status": "success",
+      "task_id": 1,
+      "assigned_node": 1,
+      "task": {
+        "task_id": 1,
+        "data": "task-0",
+        "timestamp": 1797804101.0527208,
+        "status": "PENDING",
+        "assigned_node": 1
+      }
+    },
+    {
+      "status": "success",
+      "task_id": 2,
+      "assigned_node": 2,
+      "task": {
+        "task_id": 2,
+        "data": "task-1",
+        "timestamp": 1797804101.0527725,
+        "status": "PENDING",
+        "assigned_node": 2
+      }
+    },
+    {
+      "status": "success",
+      "task_id": 3,
+      "assigned_node": 3,
+      "task": {
+        "task_id": 3,
+        "data": "task-2",
+        "timestamp": 1797804101.052786,
+        "status": "PENDING",
+        "assigned_node": 3
+      }
+    },
+    {
+      "status": "success",
+      "task_id": 4,
+      "assigned_node": 1,
+      "task": {
+        "task_id": 4,
+        "data": "task-3",
+        "timestamp": 1797804101.0527956,
+        "status": "PENDING",
+        "assigned_node": 1
+      }
+    },
+    {
+      "status": "success",
+      "task_id": 5,
+      "assigned_node": 2,
+      "task": {
+        "task_id": 5,
+        "data": "task-4",
+        "timestamp": 1797804101.052803,
+        "status": "PENDING",
+        "assigned_node": 2
+      }
+    },
+    {
+      "status": "success",
+      "task_id": 6,
+      "assigned_node": 3,
+      "task": {
+        "task_id": 6,
+        "data": "task-5",
+        "timestamp": 1797804101.0528102,
+        "status": "PENDING",
+        "assigned_node": 3
+      }
+    },
+    {
+      "status": "success",
+      "task_id": 7,
+      "assigned_node": 1,
+      "task": {
+        "task_id": 7,
+        "data": "task-6",
+        "timestamp": 1797804101.052818,
+        "status": "PENDING",
+        "assigned_node": 1
+      }
+    },
+    {
+      "status": "success",
+      "task_id": 8,
+      "assigned_node": 2,
+      "task": {
+        "task_id": 8,
+        "data": "task-7",
+        "timestamp": 1797804101.0528247,
+        "status": "PENDING",
+        "assigned_node": 2
+      }
+    },
+    {
+      "status": "success",
+      "task_id": 9,
+      "assigned_node": 3,
+      "task": {
+        "task_id": 9,
+        "data": "task-8",
+        "timestamp": 1797804101.0528314,
+        "status": "PENDING",
+        "assigned_node": 3
+      }
+    },
+    {
+      "status": "success",
+      "task_id": 10,
+      "assigned_node": 1,
+      "task": {
+        "task_id": 10,
+        "data": "task-9",
+        "timestamp": 1797804101.052838,
+        "status": "PENDING",
+        "assigned_node": 1
+      }
+    }
+  ],
+  "post_failover_tasks": [
+    {
+      "status": "success",
+      "task_id": 11,
+      "assigned_node": 1,
+      "task": {
+        "task_id": 11,
+        "data": "after-failover-0",
+        "timestamp": 1797804101.2543044,
+        "status": "PENDING",
+        "assigned_node": 1
+      }
+    },
+    {
+      "status": "success",
+      "task_id": 12,
+      "assigned_node": 3,
+      "task": {
+        "task_id": 12,
+        "data": "after-failover-1",
+        "timestamp": 1797804101.2543168,
+        "status": "PENDING",
+        "assigned_node": 3
+      }
+    },
+    {
+      "status": "success",
+      "task_id": 13,
+      "assigned_node": 1,
+      "task": {
+        "task_id": 13,
+        "data": "after-failover-2",
+        "timestamp": 1797804101.2543244,
+        "status": "PENDING",
+        "assigned_node": 1
+      }
+    },
+    {
+      "status": "success",
+      "task_id": 14,
+      "assigned_node": 3,
+      "task": {
+        "task_id": 14,
+        "data": "after-failover-3",
+        "timestamp": 1797804101.2543306,
+        "status": "PENDING",
+        "assigned_node": 3
+      }
+    },
+    {
+      "status": "success",
+      "task_id": 15,
+      "assigned_node": 1,
+      "task": {
+        "task_id": 15,
+        "data": "after-failover-4",
+        "timestamp": 1797804101.2543373,
+        "status": "PENDING",
+        "assigned_node": 1
+      }
+    }
+  ],
+  "all_tasks": [
+    {
+      "task_id": 1,
+      "data": "task-0",
+      "timestamp": 1797804101.0527208,
+      "status": "PENDING",
+      "assigned_node": 1
+    },
+    {
+      "task_id": 2,
+      "data": "task-1",
+      "timestamp": 1797804101.0527725,
+      "status": "PENDING",
+      "assigned_node": 2
+    },
+    {
+      "task_id": 3,
+      "data": "task-2",
+      "timestamp": 1797804101.052786,
+      "status": "PENDING",
+      "assigned_node": 3
+    },
+    {
+      "task_id": 4,
+      "data": "task-3",
+      "timestamp": 1797804101.0527956,
+      "status": "PENDING",
+      "assigned_node": 1
+    },
+    {
+      "task_id": 5,
+      "data": "task-4",
+      "timestamp": 1797804101.052803,
+      "status": "PENDING",
+      "assigned_node": 2
+    },
+    {
+      "task_id": 6,
+      "data": "task-5",
+      "timestamp": 1797804101.0528102,
+      "status": "PENDING",
+      "assigned_node": 3
+    },
+    {
+      "task_id": 7,
+      "data": "task-6",
+      "timestamp": 1797804101.052818,
+      "status": "PENDING",
+      "assigned_node": 1
+    },
+    {
+      "task_id": 8,
+      "data": "task-7",
+      "timestamp": 1797804101.0528247,
+      "status": "PENDING",
+      "assigned_node": 2
+    },
+    {
+      "task_id": 9,
+      "data": "task-8",
+      "timestamp": 1797804101.0528314,
+      "status": "PENDING",
+      "assigned_node": 3
+    },
+    {
+      "task_id": 10,
+      "data": "task-9",
+      "timestamp": 1797804101.052838,
+      "status": "PENDING",
+      "assigned_node": 1
+    },
+    {
+      "task_id": 11,
+      "data": "after-failover-0",
+      "timestamp": 1797804101.2543044,
+      "status": "PENDING",
+      "assigned_node": 1
+    },
+    {
+      "task_id": 12,
+      "data": "after-failover-1",
+      "timestamp": 1797804101.2543168,
+      "status": "PENDING",
+      "assigned_node": 3
+    },
+    {
+      "task_id": 13,
+      "data": "after-failover-2",
+      "timestamp": 1797804101.2543244,
+      "status": "PENDING",
+      "assigned_node": 1
+    },
+    {
+      "task_id": 14,
+      "data": "after-failover-3",
+      "timestamp": 1797804101.2543306,
+      "status": "PENDING",
+      "assigned_node": 3
+    },
+    {
+      "task_id": 15,
+      "data": "after-failover-4",
+      "timestamp": 1797804101.2543373,
+      "status": "PENDING",
+      "assigned_node": 1
+    }
+  ],
+  "snapshot": {
+    "leader": 1,
+    "nodes": [
+      {
+        "node_id": 1,
+        "role": "LEADER",
+        "current_term": 2,
+        "voted_for": 1,
+        "leader_id": 1,
+        "alive": true,
+        "task_count": 13
+      },
+      {
+        "node_id": 2,
+        "role": "FOLLOWER",
+        "current_term": 1,
+        "voted_for": 2,
+        "leader_id": 1,
+        "alive": false,
+        "task_count": 3
+      },
+      {
+        "node_id": 3,
+        "role": "FOLLOWER",
+        "current_term": 2,
+        "voted_for": 1,
+        "leader_id": 1,
+        "alive": true,
+        "task_count": 5
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": 1,
+        "data": "task-0",
+        "timestamp": 1797804101.0527208,
+        "status": "PENDING",
+        "assigned_node": 1
+      },
+      {
+        "task_id": 2,
+        "data": "task-1",
+        "timestamp": 1797804101.0527725,
+        "status": "PENDING",
+        "assigned_node": 2
+      },
+      {
+        "task_id": 3,
+        "data": "task-2",
+        "timestamp": 1797804101.052786,
+        "status": "PENDING",
+        "assigned_node": 3
+      },
+      {
+        "task_id": 4,
+        "data": "task-3",
+        "timestamp": 1797804101.0527956,
+        "status": "PENDING",
+        "assigned_node": 1
+      },
+      {
+        "task_id": 5,
+        "data": "task-4",
+        "timestamp": 1797804101.052803,
+        "status": "PENDING",
+        "assigned_node": 2
+      },
+      {
+        "task_id": 6,
+        "data": "task-5",
+        "timestamp": 1797804101.0528102,
+        "status": "PENDING",
+        "assigned_node": 3
+      },
+      {
+        "task_id": 7,
+        "data": "task-6",
+        "timestamp": 1797804101.052818,
+        "status": "PENDING",
+        "assigned_node": 1
+      },
+      {
+        "task_id": 8,
+        "data": "task-7",
+        "timestamp": 1797804101.0528247,
+        "status": "PENDING",
+        "assigned_node": 2
+      },
+      {
+        "task_id": 9,
+        "data": "task-8",
+        "timestamp": 1797804101.0528314,
+        "status": "PENDING",
+        "assigned_node": 3
+      },
+      {
+        "task_id": 10,
+        "data": "task-9",
+        "timestamp": 1797804101.052838,
+        "status": "PENDING",
+        "assigned_node": 1
+      },
+      {
+        "task_id": 11,
+        "data": "after-failover-0",
+        "timestamp": 1797804101.2543044,
+        "status": "PENDING",
+        "assigned_node": 1
+      },
+      {
+        "task_id": 12,
+        "data": "after-failover-1",
+        "timestamp": 1797804101.2543168,
+        "status": "PENDING",
+        "assigned_node": 3
+      },
+      {
+        "task_id": 13,
+        "data": "after-failover-2",
+        "timestamp": 1797804101.2543244,
+        "status": "PENDING",
+        "assigned_node": 1
+      },
+      {
+        "task_id": 14,
+        "data": "after-failover-3",
+        "timestamp": 1797804101.2543306,
+        "status": "PENDING",
+        "assigned_node": 3
+      },
+      {
+        "task_id": 15,
+        "data": "after-failover-4",
+        "timestamp": 1797804101.2543373,
+        "status": "PENDING",
+        "assigned_node": 1
+      }
+    ]
+  },
+  "transitions": [
+    {
+      "node_id": 1,
+      "from_role": "FOLLOWER",
+      "to_role": "CANDIDATE",
+      "term": 2,
+      "reason": "election timeout",
+      "timestamp": 1797804101.2448049
+    },
+    {
+      "node_id": 1,
+      "from_role": "CANDIDATE",
+      "to_role": "LEADER",
+      "term": 2,
+      "reason": "majority quorum",
+      "timestamp": 1797804101.2448251
+    },
+    {
+      "node_id": 2,
+      "from_role": "FOLLOWER",
+      "to_role": "CANDIDATE",
+      "term": 1,
+      "reason": "election timeout",
+      "timestamp": 1797804101.0426452
+    },
+    {
+      "node_id": 2,
+      "from_role": "CANDIDATE",
+      "to_role": "LEADER",
+      "term": 1,
+      "reason": "majority quorum",
+      "timestamp": 1797804101.0426805
+    },
+    {
+      "node_id": 2,
+      "from_role": "LEADER",
+      "to_role": "FOLLOWER",
+      "term": 1,
+      "reason": "node stopped",
+      "timestamp": 1797804101.052851
+    }
+  ]
+}

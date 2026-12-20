@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "raft-task-queue"
+version = "1.0.0"
+description = "Simplified Raft leader election and distributed task queue"
+requires-python = ">=3.10"
+dependencies = ["pytest>=8.0", "matplotlib>=3.8", "python-docx>=1.1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
