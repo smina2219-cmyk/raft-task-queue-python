@@ -69,17 +69,51 @@ def main():
     initial=result["initial_leader"]; new=result["new_leader"]
     body(doc,f"В фактическом запуске первым лидером стал узел {initial}. До отказа в кластер было добавлено 10 задач. После остановки лидера автоматически выбран узел {new}. Новый лидер синхронизировал 10 ранее созданных задач и принял ещё 5 задач.")
     table(doc,["Показатель","Фактическое значение"],[["Первый лидер",initial],["Новый лидер",new],["Задачи до отказа",10],["Задачи после восстановления",10],["Новые задачи после перевыборов",5],["Всего задач",len(result["all_tasks"])]] )
+    heading(doc,"5.1. Фактический журнал переходов",2)
+    body(doc,"Ниже приведены записи, полученные непосредственно из run_results.json. Порядок строк показывает два этапа: первоначальное избрание узла 2 и последующее избрание узла 1 после остановки прежнего лидера.")
+    transitions=result.get("transitions",[])
+    table(doc,["Узел","Из","В","Term","Причина"],[[t["node_id"],t["from_role"],t["to_role"],t["term"],t["reason"]] for t in transitions])
+    heading(doc,"5.2. Распределение задач",2)
+    body(doc,"Round-robin выбирает узлы по циклу. До отказа задания 1–10 распределены между узлами 1, 2 и 3. После остановки узла 2 в списке активных узлов остаются 1 и 3, поэтому новые задания получают только эти узлы. Сами задачи 1–10 не удаляются и остаются доступными в общем реестре.")
+    task_rows=[]
+    for item in result.get("initial_tasks",[])+result.get("post_failover_tasks",[]):
+        task=item["task"]
+        task_rows.append([task["task_id"],task["data"],item["assigned_node"],task["status"],"до отказа" if task["task_id"]<=10 else "после отказа"])
+    table(doc,["ID","Data","Assigned node","Status","Фаза"],task_rows)
+    heading(doc,"5.3. Кворум и временная последовательность",2)
+    body(doc,"Для трёх узлов большинство равно двум голосам. Кандидат голосует за себя и запрашивает голос у двух соседей; получение одного дополнительного голоса достаточно для перехода в LEADER. Heartbeat с периодом 50 мс обновляет lastHeartbeat. Если watchdog не получает AppendEntries до случайного election timeout 150–300 мс, узел начинает новый term. В фактическом сценарии узел 1 перешёл в CANDIDATE из-за election timeout и затем стал лидером после majority quorum.")
     heading(doc,"6. Результаты тестирования")
     body(doc,"Тесты проверяют стартовые выборы, перевыбор после остановки лидера, запрет приёма задач follower, round-robin распределение, сохранение задач и HTTP endpoints. Все проверки выполнены на кластере из трёх узлов.")
     table(doc,["Сценарий","Ожидание","Результат"],[["Старт кластера","Лидер менее чем за 1 с","Пройден"],["Остановка лидера","Новый лидер менее чем за 1 с","Пройден"],["Запрос к follower","Ошибка приёма задачи","Пройден"],["10 задач до отказа","Задачи сохраняются","Пройден"],["5 задач после отказа","Новый лидер принимает задачи","Пройден"],["REST API","/status, /task, /tasks/{id}","Пройден"]])
+    heading(doc,"6.1. Примеры HTTP-запросов и ответов",2)
+    body(doc,'Запрос клиента к лидеру: POST /task с заголовком Content-Type: application/json и телом {"data":"task-0"}. Ответ имеет вид {"status":"success","task_id":1,"assigned_node":1,"task":{"status":"PENDING"}}. При отправке того же запроса follower возвращает JSON-ошибку {"status":"error","message":"This node is not the leader","leader_id":2}. GET /status возвращает node_id, role, current_term, voted_for, leader_id, alive и task_count.')
+    table(doc,["Endpoint","Метод","Проверка обязательного условия","Фактический результат"],[["/status","GET","узел доступен","роль и term возвращены"],["/task","POST","текущий узел LEADER","задача получила ID"],["/tasks/{node_id}","GET","валидный идентификатор","список задач узла"],["/internal/task","POST","внутренний формат задачи","задача принята"],["/internal/tasks","GET","локальный реестр","задачи возвращены"]])
+    heading(doc,"6.2. Матрица проверок требований",2)
+    table(doc,["Требование задания","Реализация","Подтверждение"],[["3 узла и три роли","Cluster и Node","snapshot содержит 3 nodes"],["RequestVote","выборы внутри Cluster","transition в term 1/2"],["AppendEntries","heartbeat 50 ms","обновление lastHeartbeat"],["leader-only API","проверка role","follower отклоняет POST"],["round-robin","список active nodes","10 задач распределены циклически"],["failover","stop leader + watchdog","новый leader = Node 1"],["сохранение","in-memory replicated registry","15 задач в all_tasks"],["REST","http.server API","test_api.py пройден"]])
     heading(doc,"7. Визуализация")
     body(doc,"На диаграмме показаны переходы ролей узлов и распределение задач по узлам после отказа лидера. Цвета узловых состояний позволяют увидеть election timeout, переход в CANDIDATE и получение большинства.")
     image=ROOT/"results/raft_failover.png"
     if image.exists(): doc.add_picture(str(image),width=Inches(6.4)); doc.paragraphs[-1].alignment=WD_ALIGN_PARAGRAPH.CENTER
+    state_image=ROOT/"results/state_machine.png"
+    if state_image.exists():
+        body(doc,"Отдельная схема автомата состояний показывает допустимые переходы FOLLOWER, CANDIDATE и LEADER, включая возврат к FOLLOWER при более новом term.")
+        doc.add_picture(str(state_image),width=Inches(5.8)); doc.paragraphs[-1].alignment=WD_ALIGN_PARAGRAPH.CENTER
     heading(doc,"8. Ограничения реализации")
     body(doc,"Реализация является учебной упрощённой моделью Raft. Она не реплицирует журнал команд, не хранит состояние на диске и не проверяет актуальность log при голосовании. Вызовы между узлами моделируются внутри одного процесса, а REST API используется для клиентских запросов и просмотра состояния.")
+    heading(doc,"8.1. Методика и воспроизводимость",2)
+    body(doc,"Кластер запускается с фиксированным seed для выбора таймеров. Тест сначала ждёт первоначального лидера, затем создаёт 10 задач, останавливает лидера, ждёт завершения нового выбора, проверяет наличие прежних задач и создаёт ещё 5 задач. Результаты сценария сохраняются в results/run_results.json, а график строится из того же набора данных. Повторный запуск команд из приложения не требует внешних сервисов и использует только Python standard library.")
+    table(doc,["Этап","Артефакт","Проверка"],[["Выбор лидера","snapshot","role=LEADER"],["Работа API","initial_tasks","10 success"],["Отказ","transitions","node stopped"],["Восстановление","new_leader","leader=1"],["Итог","all_tasks","15 задач"]])
+    heading(doc,"8.2. Структура исходного проекта",2)
+    table(doc,["Путь","Роль в реализации"],[["src/raft.py","Node, Cluster, роли, term, голосование и heartbeat"],["src/api.py","HTTP-сервер и маршрутизация REST"],["tests/test_raft.py","выборы, failover, round-robin и сохранение"],["tests/test_api.py","status, task и tasks endpoints"],["results/run_results.json","снимок фактического запуска"],["results/raft_failover.png","визуализация переходов и задач"]])
+    heading(doc,"8.3. Согласованность и границы утверждений",2)
+    body(doc,"В отчёте утверждается сохранение задач внутри учебного процесса, потому что все 15 объектов присутствуют в all_tasks после отказа. Это не следует трактовать как гарантию промышленной персистентности: состояние находится в памяти и исчезнет при полном завершении процесса. Также текущая модель не реализует настоящий replicated log, поэтому она демонстрирует выборы и отказоустойчивое состояние очереди, а не полный протокол Raft из промышленной системы.")
+    table(doc,["Проверяемое свойство","Доказательство в результате","Ограничение"],[["уникальные ID","ID 1..15 без повторов","генератор работает в одном процессе"],["leader-only","ошибка follower в test_api","нет авторизации клиента"],["failover","initial=2, new=1","один отказ за сценарий"],["синхронизация","15 записей в all_tasks","in-memory registry"]])
     heading(doc,"9. Выводы")
     body(doc,"Разработан кластер из трёх узлов с автоматическим выбором лидера, heartbeat, таймерами и сменой ролей. Очередь принимает задачи только через лидера и распределяет их round-robin. После остановки лидера новый узел получает полный список задач и продолжает обслуживание клиентов. Фактический сценарий завершился с 15 сохранёнными задачами и успешно пройденными тестами.")
+    heading(doc,"10. Приложение: фрагмент алгоритма",1)
+    body(doc,"Упрощённая логика watchdog имеет следующий смысл: если узел не лидер и прошло больше election timeout, он увеличивает currentTerm, переходит в CANDIDATE, голосует за себя и рассылает RequestVote. При quorum роль меняется на LEADER. Лидер циклически рассылает AppendEntries каждые 50 мс. Любое сообщение с большим term возвращает узел в FOLLOWER. Такой фрагмент показывает связь между требованиями задания и исходными модулями src/raft.py и src/api.py.")
+    table(doc,["Файл","Представительный кодовый компонент","Проверяемая функция"],[["src/raft.py","Node.role, current_term, voted_for, votes_received","состояния и выборы"],["src/raft.py","heartbeat_loop() / election watchdog","50 мс и timeout 150–300 мс"],["src/api.py","POST /task и проверка LEADER","leader-only приём"],["src/api.py","GET /status, /tasks/{node_id}","наблюдение и выдача задач"],["tests/test_raft.py","failover и сохранение 15 задач","отказоустойчивость"]])
+    body(doc,"Исходные модули src/raft.py и src/api.py входят в ZIP и репозиторий без замены учебной реализации псевдокодом. В отчёте приведены только representative fragments, тогда как полный листинг доступен в проекте для запуска и проверки.")
     heading(doc,"Приложение. Команды запуска")
     for cmd in ["python -m venv .venv","python -m pip install -r requirements.txt","python -m examples.run_assignment","pytest -q"]:
         p=doc.add_paragraph(cmd); p.paragraph_format.left_indent=Cm(1)
